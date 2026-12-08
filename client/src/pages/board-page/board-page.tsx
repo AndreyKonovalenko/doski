@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useCallback, useMemo } from 'react';
+import React, { useEffect, useState, useMemo } from 'react';
 import { Box, Typography, IconButton, Toolbar, Stack } from '@mui/material';
 import { useParams, useNavigate } from 'react-router';
 import MoreHorizIcon from '@mui/icons-material/MoreHoriz';
@@ -63,24 +63,24 @@ const BoardPage = () => {
     setOpen(false);
   };
 
-  const handleCreateNewList = useCallback(
+  const handleCreateNewList = 
     (event: React.FormEvent<HTMLFormElement>) => {
       event.preventDefault();
+      console.log(event.currentTarget)
       const formData = new FormData(event.currentTarget);
+      console.log(formData.get(''))
       let pos = 16384;
       if (lists && sortedList && sortedList?.length > 0) {
         pos = lists[sortedList[sortedList.length - 1]].pos + pos;
       }
       const listPayload: TApiListPayload = {
         boardId: boardId,
-        name: formData.get('name')?.toString() || '',
+        name: formData.get('newItemName')?.toString() || '',
         pos: pos,
       };
       createListQuery.mutate(listPayload);
-    },
-    [createListQuery],
-  );
-
+    }
+  
   const boardLists = useMemo(() => {
     return (
       sortedList?.map(key => (
